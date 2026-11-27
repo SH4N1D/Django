@@ -42,6 +42,10 @@ Open <http://127.0.0.1:8000/>. Assessments are saved to the local SQLite databas
 
 To see accuracy, precision, recall, F1, and ROC-AUC on a reproducible held-out synthetic sample, run `python manage.py evaluate_demo_model`. These metrics only describe the generated example data.
 
+## Deploy on Render
+
+Set Render's **Root Directory** to the folder containing `manage.py` and `requirements.txt` (the `ai` folder if the repository contains this project as a subfolder). Use `bash build.sh` as the build command and `gunicorn ai.wsgi:application` as the start command. Add a `SECRET_KEY` environment variable in Render; do not commit the production secret. `.python-version` selects Python 3.12.11 so the build uses a version compatible with the project dependencies instead of Render's changing default.
+
 ## Project structure
 
 ```text
